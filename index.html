@@ -1,0 +1,643 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recon Scanner | The Creative Coder</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #070a08;
+    --panel: #0c110e;
+    --border: #1c3024;
+    --green: #00e676;
+    --muted: #779181;
+    --text: #d0ded4;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 25px 16px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+}
+
+h1 {
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: #e5f5e9;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 9px;
+    letter-spacing: 1px;
+}
+
+/* TERMINAL */
+
+.terminal {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.terminal-header {
+    background: #111914;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.terminal-title {
+    font-size: 12px;
+    color: #b6c8bb;
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.terminal-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #385344;
+}
+
+.terminal-dots span:first-child {
+    background: #e45c55;
+}
+
+.terminal-dots span:nth-child(2) {
+    background: #e5b74d;
+}
+
+.terminal-dots span:nth-child(3) {
+    background: #4fbd78;
+}
+
+.terminal-body {
+    padding: 22px;
+    min-height: 210px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.prompt {
+    color: var(--green);
+}
+
+.command {
+    color: #e1ebe4;
+}
+
+#logs {
+    margin-top: 12px;
+    color: #86a895;
+}
+
+.log-line {
+    animation: logAppear .3s ease;
+}
+
+.log-line.success {
+    color: var(--green);
+}
+
+.log-line.warning {
+    color: #d9b75c;
+}
+
+@keyframes logAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.cursor {
+    display: inline-block;
+    width: 7px;
+    height: 14px;
+    background: var(--green);
+    vertical-align: middle;
+    animation: blink .8s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* SCANNER */
+
+#scanner {
+    text-align: center;
+    padding: 20px 10px 30px;
+}
+
+.loader {
+    width: 48px;
+    height: 48px;
+    border: 2px solid #1b3325;
+    border-top: 2px solid var(--green);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+#scanText {
+    color: var(--green);
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.progress-bg {
+    height: 4px;
+    background: #1b2920;
+    max-width: 400px;
+    margin: 20px auto 10px;
+    overflow: hidden;
+}
+
+#progress {
+    width: 0%;
+    height: 100%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+    transition: width .2s;
+}
+
+#percentage {
+    font-family: Consolas, monospace;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* RESULTS */
+
+#results {
+    display: none;
+    animation: appear .7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-title {
+    font-family: Consolas, monospace;
+    color: var(--green);
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin: 28px 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 13px 14px;
+    margin: 5px 0;
+    background: #0c130f;
+    border: 1px solid #17251c;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.info span:first-child {
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.info span:last-child {
+    color: #d4e8da;
+    text-align: right;
+    overflow-wrap: anywhere;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+}
+
+.note {
+    margin-top: 25px;
+    padding: 16px;
+    background: #0c160f;
+    border: 1px solid #23452d;
+    border-left: 3px solid var(--green);
+    color: #8da997;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.note strong {
+    color: var(--green);
+    font-family: Consolas, monospace;
+}
+
+button {
+    display: block;
+    margin: 25px auto;
+    background: transparent;
+    color: var(--green);
+    border: 1px solid #28633e;
+    border-radius: 3px;
+    padding: 12px 24px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: .2s;
+}
+
+button:hover {
+    background: var(--green);
+    color: #061009;
+}
+
+footer {
+    text-align: center;
+    color: #52695a;
+    font-size: 11px;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+@media(max-width: 500px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    h1 {
+        font-size: 19px;
+    }
+
+    .terminal-body {
+        padding: 15px;
+        font-size: 11px;
+    }
+
+    .info {
+        padding: 12px 9px;
+    }
+
+    .info span:first-child {
+        font-size: 11px;
+    }
+
+    .info span:last-child {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>RECON SCANNER</h1>
+    </div>
+    <p class="subtitle">BROWSER-BASED INFORMATION GATHERING SYSTEM</p>
+</header>
+
+<!-- TERMINAL -->
+
+<div class="terminal">
+    <div class="terminal-header">
+        <span class="terminal-title">root@recon-scanner: ~</span>
+        <div class="terminal-dots">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <div class="terminal-body">
+        <div>
+            <span class="prompt">root@recon-scanner:~$</span>
+            <span class="command"> ./start_scan.sh</span>
+        </div>
+
+        <div id="logs"></div>
+        <span class="cursor"></span>
+    </div>
+</div>
+
+<!-- SCANNING -->
+
+<div id="scanner">
+
+    <div class="loader"></div>
+
+    <p id="scanText">INITIALIZING SCAN...</p>
+
+    <div class="progress-bg">
+        <div id="progress"></div>
+    </div>
+
+    <p id="percentage">0%</p>
+
+</div>
+
+<!-- RESULTS -->
+
+<div id="results">
+
+    <h3 class="section-title">[ SYSTEM INFORMATION ]</h3>
+
+    <div class="info"><span>Operating System</span><span id="os"></span></div>
+    <div class="info"><span>Browser</span><span id="browser"></span></div>
+    <div class="info"><span>Device Type</span><span id="device"></span></div>
+
+    <h3 class="section-title">[ NETWORK & LOCATION ]</h3>
+
+    <div class="info"><span>Timezone</span><span id="timezone"></span></div>
+    <div class="info"><span>Approx. Region</span><span id="region"></span></div>
+    <div class="info"><span>Internet Status</span><span id="network"></span></div>
+
+    <h3 class="section-title">[ BROWSER INFORMATION ]</h3>
+
+    <div class="info"><span>Language</span><span id="language"></span></div>
+    <div class="info"><span>Cookies Enabled</span><span id="cookies"></span></div>
+    <div class="info"><span>Do Not Track</span><span id="dnt"></span></div>
+    <div class="info"><span>User Agent</span><span id="agent"></span></div>
+
+    <h3 class="section-title">[ DISPLAY INFORMATION ]</h3>
+
+    <div class="info"><span>Screen Resolution</span><span id="screen"></span></div>
+    <div class="info"><span>Browser Window</span><span id="viewport"></span></div>
+    <div class="info"><span>Color Depth</span><span id="depth"></span></div>
+    <div class="info"><span>CPU Cores (reported)</span><span id="cores"></span></div>
+
+    <div class="note">
+        <strong>[ SCAN COMPLETE ]</strong><br>
+        Information collected from browser-accessible APIs.<br>
+        No files accessed. No camera or microphone accessed.<br>
+        No GPS or precise location accessed.
+    </div>
+
+    <button onclick="startScan()">↻ &nbsp; RE-SCAN SYSTEM</button>
+
+</div>
+
+<footer>
+    THE CREATIVE CODER &nbsp; | &nbsp; CYBERSECURITY DEMONSTRATION
+</footer>
+
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+function getBrowser() {
+    const ua = navigator.userAgent;
+
+    if (/Edg\//.test(ua)) return "Microsoft Edge";
+    if (/OPR\//.test(ua)) return "Opera";
+    if (/Firefox\//.test(ua)) return "Mozilla Firefox";
+    if (/Chrome\//.test(ua)) return "Google Chrome";
+    if (/Safari\//.test(ua)) return "Safari";
+
+    return "Unknown Browser";
+}
+
+function getOS() {
+    const ua = navigator.userAgent;
+
+    if (/Android/i.test(ua)) return "Android";
+    if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
+    if (/Windows/i.test(ua)) return "Windows";
+    if (/Mac OS/i.test(ua)) return "macOS";
+    if (/Linux/i.test(ua)) return "Linux";
+
+    return "Unknown OS";
+}
+
+function getDevice() {
+    const ua = navigator.userAgent;
+
+    if (/tablet|ipad/i.test(ua)) return "Tablet";
+    if (/mobile|android|iphone/i.test(ua)) return "Mobile";
+
+    return "Desktop";
+}
+
+function getRegion() {
+    const timezone = Intl.DateTimeFormat()
+        .resolvedOptions().timeZone;
+
+    const regions = {
+        "Asia/Kolkata": "India (IST)",
+        "Asia/Dubai": "United Arab Emirates",
+        "Europe/London": "United Kingdom",
+        "America/New_York": "United States (Eastern)",
+        "America/Los_Angeles": "United States (Pacific)",
+        "Asia/Tokyo": "Japan",
+        "Asia/Singapore": "Singapore"
+    };
+
+    return regions[timezone] || "Unknown / " + timezone;
+}
+
+function collectInfo() {
+
+    $("os").textContent = getOS();
+    $("browser").textContent = getBrowser();
+    $("device").textContent = getDevice();
+
+    $("timezone").textContent =
+        Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+    $("region").textContent = getRegion();
+
+    $("network").textContent =
+        navigator.onLine ? "Online" : "Offline";
+
+    $("language").textContent =
+        navigator.language + " (" +
+        navigator.languages.join(", ") + ")";
+
+    $("cookies").textContent =
+        navigator.cookieEnabled ? "Enabled" : "Disabled";
+
+    $("dnt").textContent =
+        navigator.doNotTrack || "Not specified";
+
+    $("agent").textContent = navigator.userAgent;
+
+    $("screen").textContent =
+        screen.width + " x " + screen.height;
+
+    $("viewport").textContent =
+        window.innerWidth + " x " + window.innerHeight;
+
+    $("depth").textContent =
+        screen.colorDepth + " bit";
+
+    $("cores").textContent =
+        navigator.hardwareConcurrency || "Unavailable";
+}
+
+const logMessages = [
+    ["[INIT] Recon scanner initialized", "success"],
+    ["[INFO] Establishing browser environment...", ""],
+    ["[SCAN] Analyzing user agent...", ""],
+    ["[SCAN] Detecting operating system...", ""],
+    ["[SCAN] Collecting device information...", ""],
+    ["[SCAN] Analyzing timezone and locale...", ""],
+    ["[SCAN] Checking browser capabilities...", ""],
+    ["[SCAN] Reading display configuration...", ""],
+    ["[OK] Information collection complete", "success"]
+];
+
+function addLog(message, type = "") {
+    const line = document.createElement("div");
+    line.className = "log-line " + type;
+    line.textContent = message;
+    $("logs").appendChild(line);
+}
+
+function startScan() {
+
+    $("results").style.display = "none";
+    $("scanner").style.display = "block";
+
+    $("progress").style.width = "0%";
+    $("percentage").textContent = "0%";
+    $("scanText").textContent = "INITIALIZING SCAN...";
+
+    $("logs").innerHTML = "";
+
+    let progress = 0;
+    let logIndex = 0;
+
+    const steps = [
+        "INITIALIZING SCAN...",
+        "ANALYZING BROWSER...",
+        "DETECTING OPERATING SYSTEM...",
+        "COLLECTING DEVICE INFORMATION...",
+        "ANALYZING TIMEZONE...",
+        "CHECKING BROWSER CAPABILITIES...",
+        "FINALIZING REPORT..."
+    ];
+
+    addLog(logMessages[0][0], logMessages[0][1]);
+    logIndex = 1;
+
+    const interval = setInterval(() => {
+
+        progress += Math.floor(Math.random() * 7) + 3;
+
+        if (progress > 100) progress = 100;
+
+        $("progress").style.width = progress + "%";
+        $("percentage").textContent = progress + "%";
+
+        const index = Math.min(
+            Math.floor(progress / 15),
+            steps.length - 1
+        );
+
+        $("scanText").textContent = steps[index];
+
+        if (
+            logIndex < logMessages.length &&
+            progress >= logIndex * 12
+        ) {
+            addLog(
+                logMessages[logIndex][0],
+                logMessages[logIndex][1]
+            );
+            logIndex++;
+        }
+
+        if (progress >= 100) {
+
+            clearInterval(interval);
+
+            collectInfo();
+
+            $("scanText").textContent = "SCAN COMPLETED!";
+
+            addLog("[SUCCESS] Report generated successfully.", "success");
+
+            setTimeout(() => {
+                $("scanner").style.display = "none";
+                $("results").style.display = "block";
+            }, 1000);
+
+        }
+
+    }, 350);
+}
+
+startScan();
+
+</script>
+
+</body>
+</html>
