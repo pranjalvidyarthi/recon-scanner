@@ -6,31 +6,24 @@ A lightweight, terminal-inspired browser reconnaissance tool built using HTML, C
 
 Recon Scanner demonstrates how much information a website can collect through standard browser APIs, without requiring special permissions or installing additional software.
 
-"HTML" (https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-"CSS" (https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
-"JavaScript" (https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-"License" (https://img.shields.io/badge/License-MIT-green?style=flat)
-
----
-
 🚀 Overview
 
-Ever wondered what a website can learnn about your device just by visiting it?
+Ever wondered what a website can learn about your device just by visiting it?
 
-Recon Scanner is a cybersecurity demonstrationnprojectt that collects basic browser-accessibleeinformationn and presents it through an animated terminal-style interface
+Recon Scanner is a cybersecurity demonstrationn projectt that collects basic browser-accessiblee informationn and presents it through an animated terminal-style interface
 
 ✨ Features
--Animatedd Scanning
-- Operating System Detectionn
+-Animated Scanning
+- Operating System Detection
 - Browser Detection
-- -Device Detectionn: Identifies mobile, tablet, or desktop devices.
-- Timezone Detection: Retrieves the browser's configured timezone.
-- Language Detection: Displays browser language preferences.
-- Network Status: Checks whether the browser reports an online connection.
-- Display Information: Collects screen resolution, viewport size, and color depth.
-- Browser Information: Displays User-Agent, cookie availability, and Do Not Track preference.
-- CPU Information: Reports the logical processor count exposed by the browser.
-- Re-scan Function: Allows users to repeat the demonstration.
+- -Device Detection
+- Timezone Detection
+- Language Detection
+- Network Status
+- Display Information
+- Browser Information
+- CPU Information
+- Re-scan Function
 
 🛠️ Technologies Used
 
